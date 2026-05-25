@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern Currency Converter - Convert currencies instantly with real-time exchange rates">
+    <meta name="theme-color" content="#0f172a">
+    <title>Currency Converter | Real-Time Exchange Rates</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background animated elements -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header with dark mode toggle -->
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v12M9 9h6M9 15h6"/>
+                </svg>
+                <span>CurrencyX</span>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Main converter card -->
+        <main class="converter-card">
+            <div class="card-header">
+                <h1>Currency Converter</h1>
+                <p>Get real-time exchange rates instantly</p>
+            </div>
+
+            <!-- Amount input section -->
+            <div class="input-group">
+                <label for="amount">Amount</label>
+                <div class="amount-input-wrapper">
+                    <span class="currency-symbol" id="currencySymbol">$</span>
+                    <input 
+                        type="number" 
+                        id="amount" 
+                        value="1000" 
+                        min="0" 
+                        step="any"
+                        placeholder="Enter amount"
+                        aria-label="Amount to convert"
+                    >
+                </div>
+            </div>
+
+            <!-- Currency selection section -->
+            <div class="currency-section">
+                <!-- From Currency -->
+                <div class="currency-box">
+                    <label for="fromCurrency">From</label>
+                    <div class="currency-select-wrapper">
+                        <img class="flag" id="fromFlag" src="" alt="From currency flag">
+                        <select id="fromCurrency" aria-label="From currency">
+                            <!-- Options populated by JavaScript -->
+                        </select>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Swap button -->
+                <button class="swap-btn" id="swapBtn" aria-label="Swap currencies">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12M17 20l4-4M17 20l-4-4"/>
+                    </svg>
+                </button>
+
+                <!-- To Currency -->
+                <div class="currency-box">
+                    <label for="toCurrency">To</label>
+                    <div class="currency-select-wrapper">
+                        <img class="flag" id="toFlag" src="" alt="To currency flag">
+                        <select id="toCurrency" aria-label="To currency">
+                            <!-- Options populated by JavaScript -->
+                        </select>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading spinner -->
+            <div class="loader-wrapper" id="loader">
+                <div class="loader">
+                    <div class="loader-ring"></div>
+                    <div class="loader-ring"></div>
+                    <div class="loader-ring"></div>
+                </div>
+                <span>Fetching rates...</span>
+            </div>
+
+            <!-- Result section -->
+            <div class="result-section" id="resultSection">
+                <div class="result-box">
+                    <span class="result-label">Converted Amount</span>
+                    <div class="result-amount">
+                        <span id="resultAmount">0.00</span>
+                        <span class="result-currency" id="resultCurrency">EUR</span>
+                    </div>
+                    <div class="exchange-rate" id="exchangeRate">
+                        1 USD = 0.92 EUR
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error message -->
+            <div class="error-message" id="errorMessage">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 8v4M12 16h.01"/>
+                </svg>
+                <span id="errorText">Unable to fetch exchange rates. Please try again.</span>
+            </div>
+
+            <!-- Last updated info -->
+            <div class="last-updated" id="lastUpdated">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                </svg>
+                <span>Last updated: <time id="updateTime">--</time></span>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by <a href="https://www.frankfurter.app/" target="_blank" rel="noopener noreferrer">Frankfurter API</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
